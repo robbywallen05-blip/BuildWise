@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BuildWise — Real Estate & Construction Platform</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<!-- ── NAVBAR ───────────────────────────────────────────────── -->
+<nav class="navbar navbar-expand-lg navbar-dark bw-navbar sticky-top">
+  <div class="container">
+    <a class="navbar-brand fw-bold" href="#hero">
+      <i class="bi bi-building me-2 text-gold"></i>Build<span class="text-gold">Wise</span>
+    </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navMenu">
+      <ul class="navbar-nav ms-auto gap-1">
+        <li class="nav-item"><a class="nav-link" href="#land-db"><i class="bi bi-map me-1"></i>Land Prices</a></li>
+        <li class="nav-item"><a class="nav-link" href="#estimator"><i class="bi bi-calculator me-1"></i>Estimator</a></li>
+        <li class="nav-item"><a class="nav-link" href="#hire"><i class="bi bi-people me-1"></i>Hire</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- ── HERO ─────────────────────────────────────────────────── -->
+<section id="hero" class="bw-hero d-flex align-items-center">
+  <div class="container text-center">
+    <div class="hero-badge mb-3">Real Estate &amp; Construction Intelligence</div>
+    <h1 class="display-3 fw-bold mb-3">
+      Build Smarter.<br /><span class="text-gold">Decide Faster.</span>
+    </h1>
+    <p class="lead text-muted-light mb-4 mx-auto" style="max-width:600px">
+      The all-in-one platform for developers, contractors, builders, and realtors.
+      Explore land prices, estimate project costs, and connect with top professionals.
+    </p>
+    <div class="d-flex justify-content-center gap-3 flex-wrap">
+      <a href="#land-db" class="btn btn-gold btn-lg"><i class="bi bi-map me-2"></i>Browse Land</a>
+      <a href="#estimator" class="btn btn-outline-gold btn-lg"><i class="bi bi-calculator me-2"></i>Get Estimate</a>
+      <a href="#hire" class="btn btn-outline-gold btn-lg"><i class="bi bi-people me-2"></i>Find Pros</a>
+    </div>
+    <div class="hero-stats d-flex justify-content-center gap-5 mt-5 flex-wrap">
+      <div class="stat-item"><div class="stat-num">2,400+</div><div class="stat-label">Land Listings</div></div>
+      <div class="stat-item"><div class="stat-num">850+</div><div class="stat-label">Professionals</div></div>
+      <div class="stat-item"><div class="stat-num">38</div><div class="stat-label">States Covered</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ── LAND PRICE DATABASE ───────────────────────────────────── -->
+<section id="land-db" class="py-5">
+  <div class="container">
+    <div class="section-header text-center mb-4">
+      <div class="section-badge">Land Prices</div>
+      <h2 class="fw-bold">Land Price Database</h2>
+      <p class="text-muted-light">Browse and filter land listings across the United States</p>
+    </div>
+
+    <div class="bw-card p-4 mb-4">
+      <div class="row g-3">
+        <div class="col-md-3">
+          <label class="form-label small text-muted-light">Search</label>
+          <input type="text" id="landSearch" class="form-control bw-input" placeholder="City, state, or keyword…" oninput="renderLand()" />
+        </div>
+        <div class="col-md-2">
+          <label class="form-label small text-muted-light">State</label>
+          <select id="filterState" class="form-select bw-input" onchange="renderLand()">
+            <option value="">All States</option>
+          </select>
+        </div>
+        <div class="col-md-2">
+          <label class="form-label small text-muted-light">Zoning</label>
+          <select id="filterZoning" class="form-select bw-input" onchange="renderLand()">
+            <option value="">All Zoning</option>
+            <option>Residential</option>
+            <option>Commercial</option>
+            <option>Industrial</option>
+            <option>Agricultural</option>
+            <option>Mixed-Use</option>
+          </select>
+        </div>
+        <div class="col-md-2">
+          <label class="form-label small text-muted-light">Status</label>
+          <select id="filterStatus" class="form-select bw-input" onchange="renderLand()">
+            <option value="">All Status</option>
+            <option>Available</option>
+            <option>Pending</option>
+            <option>Sold</option>
+          </select>
+        </div>
+        <div class="col-md-2">
+          <label class="form-label small text-muted-light">Max $/Acre</label>
+          <select id="filterPrice" class="form-select bw-input" onchange="renderLand()">
+            <option value="">Any Price</option>
+            <option value="10000">Under $10k</option>
+            <option value="25000">Under $25k</option>
+            <option value="50000">Under $50k</option>
+            <option value="100000">Under $100k</option>
+            <option value="250000">Under $250k</option>
+          </select>
+        </div>
+        <div class="col-md-1 d-flex align-items-end">
+          <button class="btn btn-outline-gold w-100" onclick="resetLandFilters()"><i class="bi bi-arrow-counterclockwise"></i></button>
+        </div>
+      </div>
+    </div>
+
+    <div class="d-flex justify-content-between align-items-center mb-3">
+      <span id="landCount" class="text-muted-light small"></span>
+      <div class="d-flex gap-2 align-items-center">
+        <span class="text-muted-light small">Sort:</span>
+        <select id="landSort" class="form-select form-select-sm bw-input" style="width:auto" onchange="renderLand()">
+          <option value="city">City</option>
+          <option value="price_acre">Price/Acre</option>
+          <option value="total_price">Total Price</option>
+          <option value="acreage">Acreage</option>
+        </select>
+        <button class="btn btn-sm btn-outline-gold" id="sortDirBtn" onclick="toggleSortDir()"><i class="bi bi-sort-up"></i></button>
+      </div>
+    </div>
+
+    <div class="table-responsive bw-card">
+      <table class="table bw-table mb-0">
+        <thead>
+          <tr>
+            <th>Location</th>
+            <th>Acreage</th>
+            <th>Price / Acre</th>
+            <th>Total Price</th>
+            <th>Zoning</th>
+            <th>Status</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody id="landTableBody"></tbody>
+      </table>
+    </div>
+
+    <div class="d-flex justify-content-center mt-3">
+      <nav><ul class="pagination bw-pagination" id="landPagination"></ul></nav>
+    </div>
+  </div>
+</section>
+
+<!-- Land Detail Modal -->
+<div class="modal fade" id="landModal" tabindex="-1">
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content bw-modal">
+      <div class="modal-header border-gold">
+        <h5 class="modal-title fw-bold" id="landModalTitle"></h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body" id="landModalBody"></div>
+      <div class="modal-footer border-gold">
+        <button class="btn btn-gold" data-bs-dismiss="modal">Close</button>
+        <button class="btn btn-outline-gold" onclick="window.print()"><i class="bi bi-printer me-1"></i>Print</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ── PROJECT PRICE ESTIMATOR ───────────────────────────────── -->
+<section id="estimator" class="py-5 bg-navy-mid">
+  <div class="container">
+    <div class="section-header text-center mb-4">
+      <div class="section-badge">Estimator</div>
+      <h2 class="fw-bold">Project Price Estimator</h2>
+      <p class="text-muted-light">Get an instant cost estimate for your construction project</p>
+    </div>
+
+    <div class="row g-4">
+      <div class="col-lg-5">
+        <div class="bw-card p-4 h-100">
+          <h5 class="fw-bold mb-4 text-gold"><i class="bi bi-sliders me-2"></i>Project Details</h5>
+
+          <div class="mb-3">
+            <label class="form-label">Project Type</label>
+            <select id="projType" class="form-select bw-input" onchange="calcEstimate()">
+              <option value="residential">Residential Home</option>
+              <option value="commercial">Commercial Building</option>
+              <option value="renovation">Renovation</option>
+              <option value="land_dev">Land Development</option>
+              <option value="multifamily">Multi-Family (Apartments)</option>
+            </select>
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label">Square Footage: <span id="sqftVal" class="text-gold fw-bold">2,000</span> sq ft</label>
+            <input type="range" id="sqft" class="form-range bw-range" min="500" max="50000" step="100" value="2000"
+              oninput="document.getElementById('sqftVal').textContent=Number(this.value).toLocaleString(); calcEstimate()" />
+            <div class="d-flex justify-content-between small text-muted-light"><span>500</span><span>50,000</span></div>
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label">Number of Floors</label>
+            <select id="floors" class="form-select bw-input" onchange="calcEstimate()">
+              <option value="1">1 Floor</option>
+              <option value="2" selected>2 Floors</option>
+              <option value="3">3 Floors</option>
+              <option value="4">4+ Floors</option>
+            </select>
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label">Region</label>
+            <select id="region" class="form-select bw-input" onchange="calcEstimate()">
+              <option value="0.85">Southeast (Low Cost)</option>
+              <option value="0.95">Midwest (Below Average)</option>
+              <option value="1.00" selected>National Average</option>
+              <option value="1.15">Northeast (Above Average)</option>
+              <option value="1.30">West Coast (High)</option>
+              <option value="1.50">NYC / SF Metro (Premium)</option>
+            </select>
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label">Material Quality</label>
+            <div class="d-flex gap-2">
+              <button class="btn btn-sm bw-quality-btn active" data-q="standard" onclick="setQuality('standard',this)">Standard</button>
+              <button class="btn btn-sm bw-quality-btn" data-q="premium" onclick="setQuality('premium',this)">Premium</button>
+              <button class="btn btn-sm bw-quality-btn" data-q="luxury" onclick="setQuality('luxury',this)">Luxury</button>
+            </div>
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label">Special Features</label>
+            <div class="row g-2">
+              <div class="col-6"><div class="form-check bw-check"><input class="form-check-input" type="checkbox" id="featPool" onchange="calcEstimate()"><label class="form-check-label" for="featPool">Swimming Pool</label></div></div>
+              <div class="col-6"><div class="form-check bw-check"><input class="form-check-input" type="checkbox" id="featGarage" onchange="calcEstimate()"><label class="form-check-label" for="featGarage">Garage (2-car)</label></div></div>
+              <div class="col-6"><div class="form-check bw-check"><input class="form-check-input" type="checkbox" id="featBasement" onchange="calcEstimate()"><label class="form-check-label" for="featBasement">Basement</label></div></div>
+              <div class="col-6"><div class="form-check bw-check"><input class="form-check-input" type="checkbox" id="featSolar" onchange="calcEstimate()"><label class="form-check-label" for="featSolar">Solar Panels</label></div></div>
+              <div class="col-6"><div class="form-check bw-check"><input class="form-check-input" type="checkbox" id="featElevator" onchange="calcEstimate()"><label class="form-check-label" for="featElevator">Elevator</label></div></div>
+              <div class="col-6"><div class="form-check bw-check"><input class="form-check-input" type="checkbox" id="featLandscape" onchange="calcEstimate()"><label class="form-check-label" for="featLandscape">Landscaping</label></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-lg-7">
+        <div class="bw-card p-4 mb-4">
+          <div class="d-flex justify-content-between align-items-center mb-4">
+            <h5 class="fw-bold text-gold mb-0"><i class="bi bi-graph-up me-2"></i>Cost Breakdown</h5>
+            <div>
+              <button class="btn btn-sm btn-outline-gold me-2" onclick="window.print()"><i class="bi bi-printer me-1"></i>Print</button>
+              <button class="btn btn-sm btn-gold" onclick="saveEstimate()"><i class="bi bi-download me-1"></i>Save</button>
+            </div>
+          </div>
+
+          <div id="estimateBreakdown"></div>
+
+          <div class="bw-total-box mt-4">
+            <div class="d-flex justify-content-between align-items-center">
+              <div>
+                <div class="total-label">Total Estimate</div>
+                <div class="text-muted-light small" id="costPerSqft"></div>
+              </div>
+              <div class="total-amount" id="totalEstimate">$0</div>
+            </div>
+          </div>
+
+          <div class="alert bw-alert mt-3 mb-0">
+            <i class="bi bi-info-circle me-2"></i>
+            Estimates are based on national averages and regional cost indices. Actual costs may vary. Always consult with licensed contractors for formal bids.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── HIRE DIRECTORY ────────────────────────────────────────── -->
+<section id="hire" class="py-5">
+  <div class="container">
+    <div class="section-header text-center mb-4">
+      <div class="section-badge">Professionals</div>
+      <h2 class="fw-bold">Hire Directory</h2>
+      <p class="text-muted-light">Connect with vetted professionals ready for your project</p>
+    </div>
+
+    <div class="bw-card p-4 mb-4">
+      <div class="row g-3 align-items-end">
+        <div class="col-md-4">
+          <label class="form-label small text-muted-light">Search</label>
+          <input type="text" id="hireSearch" class="form-control bw-input" placeholder="Name, company, or specialty…" oninput="renderHire()" />
+        </div>
+        <div class="col-md-3">
+          <label class="form-label small text-muted-light">Category</label>
+          <select id="hireCategory" class="form-select bw-input" onchange="renderHire()">
+            <option value="">All Categories</option>
+            <option>General Contractor</option>
+            <option>Subcontractor</option>
+            <option>Builder</option>
+            <option>Realtor</option>
+            <option>Developer</option>
+            <option>Architect</option>
+            <option>Inspector</option>
+          </select>
+        </div>
+        <div class="col-md-3">
+          <label class="form-label small text-muted-light">Location</label>
+          <select id="hireLocation" class="form-select bw-input" onchange="renderHire()">
+            <option value="">All Locations</option>
+          </select>
+        </div>
+        <div class="col-md-2">
+          <button class="btn btn-outline-gold w-100" onclick="resetHireFilters()"><i class="bi bi-arrow-counterclockwise me-1"></i>Reset</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="d-flex justify-content-between align-items-center mb-3">
+      <span id="hireCount" class="text-muted-light small"></span>
+    </div>
+
+    <div class="row g-4" id="hireGrid"></div>
+  </div>
+</section>
+
+<!-- Contact Modal -->
+<div class="modal fade" id="contactModal" tabindex="-1">
+  <div class="modal-dialog">
+    <div class="modal-content bw-modal">
+      <div class="modal-header border-gold">
+        <h5 class="modal-title fw-bold" id="contactModalTitle">Contact Professional</h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body" id="contactModalBody"></div>
+      <div class="modal-footer border-gold">
+        <button class="btn btn-outline-gold" data-bs-dismiss="modal">Close</button>
+        <button class="btn btn-gold" onclick="alert('Message sent! The professional will contact you shortly.')">
+          <i class="bi bi-send me-1"></i>Send Message
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ── FOOTER ────────────────────────────────────────────────── -->
+<footer class="bw-footer py-5 mt-4">
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-md-4">
+        <h5 class="fw-bold mb-3"><i class="bi bi-building me-2 text-gold"></i>Build<span class="text-gold">Wise</span></h5>
+        <p class="text-muted-light small">The all-in-one platform for real estate and construction professionals. Data-driven insights for smarter decisions.</p>
+      </div>
+      <div class="col-md-2">
+        <h6 class="fw-bold text-gold mb-3">Platform</h6>
+        <ul class="list-unstyled small">
+          <li><a href="#land-db" class="footer-link">Land Prices</a></li>
+          <li><a href="#estimator" class="footer-link">Estimator</a></li>
+          <li><a href="#hire" class="footer-link">Hire Directory</a></li>
+        </ul>
+      </div>
+      <div class="col-md-3">
+        <h6 class="fw-bold text-gold mb-3">For Professionals</h6>
+        <ul class="list-unstyled small text-muted-light">
+          <li>Developers</li>
+          <li>Contractors</li>
+          <li>Builders</li>
+          <li>Realtors</li>
+        </ul>
+      </div>
+      <div class="col-md-3">
+        <h6 class="fw-bold text-gold mb-3">Contact</h6>
+        <ul class="list-unstyled small text-muted-light">
+          <li><i class="bi bi-envelope me-2"></i>info@buildwise.io</li>
+          <li><i class="bi bi-telephone me-2"></i>(800) 555-BUILD</li>
+          <li><i class="bi bi-geo-alt me-2"></i>Nationwide Coverage</li>
+        </ul>
+      </div>
+    </div>
+    <hr class="border-gold mt-4" />
+    <div class="text-center text-muted-light small mt-3">
+      &copy; 2026 BuildWise. All rights reserved. For informational purposes only.
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
